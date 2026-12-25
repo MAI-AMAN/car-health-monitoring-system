@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Car Health Monitoring System</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23171717'/%3E%3Cpath d='M6 17h5l3-8 4 14 3-6h5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="/vendor/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9"/><path d="M6 17h5l3-8 4 14 3-6h5"/></svg>
+    <h1>Car Health Monitoring System</h1>
+  </div>
+  <nav class="segmented" aria-label="Screen">
+    <button data-screen="live" aria-current="page">Live</button>
+    <button data-screen="history">History</button>
+  </nav>
+  <div class="tools">
+    <span class="last" id="last" role="status"></span>
+    <button class="icon-button" id="open-serial" aria-label="Serial output" title="Serial output"><svg><use href="/vendor/icons.svg#terminal-window"/></svg></button>
+    <button class="icon-button" id="open-setup" aria-label="Setup" title="Setup"><svg><use href="/vendor/icons.svg#gear-six"/></svg></button>
+    <div class="menu-anchor">
+      <button class="button" id="connection" aria-haspopup="true" aria-expanded="false"><i class="dot"></i><span>Not connected</span><svg><use href="/vendor/icons.svg#caret-down"/></svg></button>
+      <div class="menu" id="connection-menu" hidden></div>
+    </div>
+  </div>
+</header>
+
+<main id="live" class="live">
+  <section class="health card" id="health" aria-label="Overall vehicle health"></section>
+  <section class="grid" id="cards" aria-label="Live readings"></section>
+  <aside class="diagnosis card" aria-label="Diagnosis">
+    <header><h2>Diagnosis</h2>
+      <div class="segmented small" role="group" aria-label="Engine state">
+        <button data-engine="off">Engine off</button><button data-engine="running">Running</button>
+      </div>
+    </header>
+    <div id="findings" class="findings"></div>
+    <p class="limit">Findings are areas to inspect, not confirmed faults. This is not a safety check.</p>
+  </aside>
+</main>
+
+<main id="history" class="history" hidden>
+  <div class="filters">
+    <label class="select"><span class="sr">Session</span><select id="session"></select><svg><use href="/vendor/icons.svg#caret-down"/></svg></label>
+    <div class="segmented" id="range" role="group" aria-label="Time range">
+      <button data-minutes="1">1 min</button><button data-minutes="5" aria-pressed="true">5 min</button><button data-minutes="30">30 min</button><button data-minutes="60">1 hour</button><button data-minutes="">Full session</button>
+    </div>
+    <div class="segmented" id="view" role="group" aria-label="View">
+      <button data-view="charts" aria-pressed="true">Charts</button><button data-view="table">Table</button>
+    </div>
+    <span class="spacer"></span>
+    <a class="button quiet" id="csv"><svg><use href="/vendor/icons.svg#download-simple"/></svg>CSV</a>
+    <a class="button quiet" id="report" target="_blank"><svg><use href="/vendor/icons.svg#file-text"/></svg>Report</a>
+  </div>
+  <div id="history-body">
+    <section class="charts" id="charts"></section>
+    <section class="card table-card" id="readings" hidden><div class="scroll"><table></table></div></section>
+    <section class="card table-card" id="events"><h2>Status changes</h2><div class="scroll"><table></table></div></section>
+  </div>
+  <div class="empty card" id="no-history" hidden><h2>No recorded sessions yet</h2><p>Readings are saved while the ESP32 is connected.</p></div>
+</main>
+
+<dialog class="sheet" id="setup" aria-labelledby="setup-title">
+  <form method="dialog" id="setup-form" novalidate>
+    <header><h2 id="setup-title">Setup</h2><span class="tag" id="setup-tag" hidden>Simulation only</span><button class="icon-button" type="button" data-close aria-label="Close"><svg><use href="/vendor/icons.svg#x"/></svg></button></header>
+    <div class="sheet-body" id="setup-body"></div>
+    <footer><p class="error" id="setup-error" role="alert"></p><button class="button" type="button" data-close>Cancel</button><button class="button key" type="submit">Save</button></footer>
+  </form>
+</dialog>
+
+<dialog class="sheet" id="serial" aria-labelledby="serial-title">
+  <header><h2 id="serial-title">Serial output</h2><button class="icon-button" type="button" data-close aria-label="Close"><svg><use href="/vendor/icons.svg#x"/></svg></button></header>
+  <div class="console" id="console" tabindex="0" aria-label="Lines from the ESP32"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="/vendor/chart.umd.js"></script>
+<script src="/charts.js"></script>
+<script src="/script.js"></script>
+</body>
+</html>
